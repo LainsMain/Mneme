@@ -1,18 +1,25 @@
+# One grouped pull request per month and ecosystem. Security updates ignore this schedule
+# and still arrive right away.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       actions:
         patterns:
           - "*"
 
+  # Routine Gradle bumps now need Android Gradle Plugin 9, which has to be migrated by hand
+  # (built-in Kotlin, API 37), so every automatic attempt fails CI. A limit of 0 pauses them and
+  # keeps security updates. Raise it to 1 after that migration.
   - package-ecosystem: gradle
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 0
     groups:
       android-dependencies:
         patterns:
@@ -21,7 +28,8 @@ updates:
   - package-ecosystem: gomod
     directory: "/server"
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       server-dependencies:
         patterns:
